@@ -30,8 +30,8 @@ namespace Ui
 
         private void Start()
         {
-            playerTurnText.text = $"Turn: <color=red>{GameManager.Instance.ActivePlayer.Username}</color>"; 
-            tileText.text = $"Tile: <color=green>{GameManager.Instance.Tiles[0].TileName}</color>";
+            playerTurnText.text = $"{Lang.Turn}: {UiTheme.Tint(GameManager.Instance.ActivePlayer.Username, UiTheme.Accent)}"; 
+            tileText.text = $"{Lang.Tile}: {UiTheme.Tint(GameManager.Instance.Tiles[0].TileName, UiTheme.TextMuted)}";
         }
         
         private void Update()
@@ -39,19 +39,19 @@ namespace Ui
             // TODO: Clean up
             for (var i = 0; i < GameManager.Instance.PlayerCount; i++)
             {
-                playerBalancesText[i].text = $"{GameManager.Instance.Players[i].Username}: <color=orange>{GameManager.Instance.Players[i].BankAccount.BalanceRemaining}</color>";
+                playerBalancesText[i].text = $"{GameManager.Instance.Players[i].Username}: {UiTheme.Tint(GameManager.Instance.Players[i].BankAccount.BalanceRemaining.ToString(), UiTheme.Money)}";
             }
         }
 
         private void UpdateUiOnTokenMoved(Tile tile)
         {
-            tileText.text = $"Tile: <color=green>{tile.TileName}</color>";
+            tileText.text = $"{Lang.Tile}: {UiTheme.Tint(tile.TileName, UiTheme.TextMuted)}";
         }
         
         private void UpdateUiOnTurnChanged(Player player)
         {
-            playerTurnText.text = $"Turn: <color=red>{player.Username}</color>";
-            tileText.text = $"Tile: <color=green>{player.Token.CurrentTile.TileName}</color>";
+            playerTurnText.text = $"{Lang.Turn}: {UiTheme.Tint(player.Username, UiTheme.Accent)}";
+            tileText.text = $"{Lang.Tile}: {UiTheme.Tint(player.Token.CurrentTile.TileName, UiTheme.TextMuted)}";
         }
     }
 }

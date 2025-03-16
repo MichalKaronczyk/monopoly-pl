@@ -1,4 +1,5 @@
 using TMPro;
+using Ui;
 using UnityEngine;
 
 public class DiceRollUi : MonoBehaviour
@@ -22,11 +23,11 @@ public class DiceRollUi : MonoBehaviour
 
     private void UpdateDiceRollText(int sumOfDiceRoll)
     {
-        diceRollText.text = $"Dice Roll: <color=#00FFFF>{sumOfDiceRoll}</color>";
+        diceRollText.text = $"{Lang.DiceRoll}: {UiTheme.Tint(sumOfDiceRoll.ToString(), UiTheme.Accent)}";
     }
     
     private void UpdateDiceRollText_OnTurnChanged(Player player)
     {
-        diceRollText.text = "Dice Roll:";
+        diceRollText.text = $"{Lang.DiceRoll}:";
     }
 }
